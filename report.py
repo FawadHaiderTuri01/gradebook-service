@@ -2,15 +2,21 @@
 from typing import Any
 
 
+def weighted_score(marks: list[dict[str, Any]]) -> float:
+    score = 0.0
+
+    for mark in marks:
+        score = score + mark["got"] / mark["total"] * mark["weight"]
+
+    return score
+
+
 def build_report(rows: list[dict[str, Any]]) -> str:
     report = ""
     total_score = 0.0
 
     for student in rows:
-        score = 0.0
-
-        for mark in student["marks"]:
-            score = score + mark["got"] / mark["total"] * mark["weight"]
+        score = weighted_score(student["marks"])
 
         if score >= 85:
             grade = "A"
