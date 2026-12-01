@@ -307,3 +307,30 @@ Coverage told me which lines and branches of code ran while tests were executing
 
 4. Magic Numbers:
    The numbers 85, 70 and 50 are directly used in grading conditions without meaningful names.
+
+
+# Lab 08 - Legacy Code: Characterisation Tests and Seams
+
+## Task 3: pct() Hidden Dependencies
+
+### Callers and Dependencies
+
+| Caller | Hidden dependency | Change needed |
+|---|---|---|
+| Student detail route in gradebook.py | pct() reads global STATE | Pass STATE explicitly |
+| Report route in gradebook.py | pct() reads global STATE | Pass STATE explicitly |
+| test_percentage_for_scores in tests/test_pct.py | Uses loaded fixture to modify global STATE | Pass local state directly |
+| test_mark_for_unknown_assessment_is_ignored in tests/test_pct.py | Uses loaded fixture to modify global STATE | Pass local state directly |
+| test_percentage_never_exceeds_weight in tests/test_properties.py | Uses global STATE through pct() | Pass local state directly |
+
+### Existing Percentage Tests
+
+- test_percentage_for_scores checks no marks, one mark, full marks, zero score, and multiple assessments.
+- test_mark_for_unknown_assessment_is_ignored checks that marks for unknown assessments are ignored.
+- test_percentage_never_exceeds_weight checks that the calculated percentage does not exceed the assessment weight.
+
+### Scope
+
+The pct() function currently depends on global STATE. The student detail and report routes call this function.
+
+The report.py module is outside the scope of this task.
