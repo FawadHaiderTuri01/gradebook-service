@@ -334,3 +334,21 @@ Coverage told me which lines and branches of code ran while tests were executing
 The pct() function currently depends on global STATE. The student detail and report routes call this function.
 
 The report.py module is outside the scope of this task.
+
+## Task 5: Independent States Test
+
+Added `test_pct_uses_independent_states` in `tests/test_pct.py`.
+
+The test creates two separate states with the same student ID but different marks.
+
+- State 1 has a score of 15 and returns 7.5.
+- State 2 has a score of 10 and returns 5.0.
+- State 1 still returns 7.5 after checking State 2.
+
+This confirms that `pct()` uses the supplied state and does not depend on global STATE.
+
+### Final Verification
+
+- pytest -q: All tests passed.
+- ruff check .: All checks passed.
+- mypy gradebook.py: No issues found.
