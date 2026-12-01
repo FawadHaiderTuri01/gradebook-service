@@ -281,3 +281,29 @@ Coverage told me which lines and branches of code ran while tests were executing
 - Bug: Invalid UTF-8 request body returned 500 Internal Server Error.
 - Cause: UnicodeDecodeError was not caught in the JSON parsing code.
 - Reproduction: POST request with invalid UTF-8 bytes returned 500.
+
+
+# Lab 07 - Code Smells and Refactoring
+
+## Code Smells Identified
+
+| Smell | Where | Refactoring |
+|---|---|---|
+| Unclear names | Variables r, t, g, m, avg, ag, text and sum_all in build_report() | Rename Variable |
+| Long function | The complete build_report() function performs multiple tasks | Extract Function |
+| Duplicate code | The two if/elif chains used for student grades and class average grades | Extract Function |
+| Magic numbers | Numbers 85, 70 and 50 used for grade boundaries | Named Constant |
+
+## Explanation
+
+1. Unclear Names:
+   The variable names are too short and do not clearly explain their purpose.
+
+2. Long Function:
+   The build_report() function calculates student scores, assigns grades, creates student reports and calculates the class average.
+
+3. Duplicate Code:
+   The same grading conditions are written twice, once for students and once for the class average.
+
+4. Magic Numbers:
+   The numbers 85, 70 and 50 are directly used in grading conditions without meaningful names.
