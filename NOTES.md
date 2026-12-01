@@ -352,3 +352,7 @@ This confirms that `pct()` uses the supplied state and does not depend on global
 - pytest -q: All tests passed.
 - ruff check .: All checks passed.
 - mypy gradebook.py: No issues found.
+
+### Behaviour to Address Separately
+
+The current percentage calculation ignores marks linked to unknown assessments. This behaviour could be reviewed separately with dedicated validation and tests.
