@@ -2,11 +2,11 @@
 # AI Usage
 
 ## What AI generated
-AI assisted me in understanding the lab tasks and preparing the report.py helper code.
+AI assistance was used to understand Lab 08 requirements and suggest implementation steps and code examples.
 
 ## What I checked
-I checked the code and ran pytest to verify that all tests passed.
-The tests were taken from the instructor's lab statement.
+I reviewed the suggested code and changes. I ran pytest to verify that the existing functionality and tests worked correctly.
 
 ## What I rejected and why
-I did not accept any unnecessary changes to the instructor's tests or the existing project code.
+I rejected unnecessary changes to existing tests, the percentage formula, and HTTP responses because the lab requires preserving existing behaviour.
+
