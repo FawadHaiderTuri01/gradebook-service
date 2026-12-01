@@ -1,8 +1,7 @@
 import json
-from urllib.request import Request, urlopen
 import threading
 from http.server import HTTPServer
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import pytest
 

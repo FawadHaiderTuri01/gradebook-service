@@ -116,19 +116,24 @@ def save() -> None:
         json.dump(STATE, f)
 
 
-def pct(sid: str) -> str:
+
+def pct(state: dict[str, Any], sid: str) -> str:
     """Calculate the student's percentage."""
     total = 0.0
     got = 0.0
-    for m in STATE["marks"]:
+
+    for m in state["marks"]:
         if m["student"] == sid:
-            assessment = STATE["assessments"].get(m["assessment"])
+            assessment = state["assessments"].get(m["assessment"])
             if assessment:
                 got = got + float(m["score"]) * float(assessment["weight"]) / float(assessment["total"])
                 total = total + float(assessment["weight"])
+
     if total == 0:
         return "0"
+
     return str(round(got, 2))
+
 
 
 def now() -> str:
@@ -170,7 +175,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise NotFoundError("student not found")
 
             student = dict(STATE["students"][sid])
-            student["percentage"] = pct(sid)
+            student["percentage"] = pct(STATE, sid)
             return 200, student
 
         if self.path == "/assessments":
@@ -184,7 +189,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     {
                         "id": sid,
                         "name": STATE["students"][sid]["name"],
-                        "pct": pct(sid),
+                        "pct": pct(STATE, sid),
                     }
                 )
 

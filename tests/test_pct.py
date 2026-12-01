@@ -1,8 +1,9 @@
+
 import pytest
- 
+
 import gradebook
- 
- 
+
+
 @pytest.mark.parametrize(
     ("scores", "expected"),
     [
@@ -13,18 +14,22 @@ import gradebook
         pytest.param({"A1": 15, "A2": 40}, "31.5", id="two-assessments"),
     ],
 )
-def test_percentage_for_scores(loaded, scores, expected):
+def test_percentage_for_scores(state, scores, expected):
     for assessment, score in scores.items():
-        loaded["marks"].append({"student": "S1", "assessment": assessment, "score": score})
- 
-    result = gradebook.pct("S1")
- 
+        state["marks"].append(
+            {"student": "S1", "assessment": assessment, "score": score}
+        )
+
+    result = gradebook.pct(state, "S1")
+
     assert result == expected
- 
- 
-def test_mark_for_unknown_assessment_is_ignored(loaded):
-    loaded["marks"].append({"student": "S1", "assessment": "GHOST", "score": 15})
- 
-    result = gradebook.pct("S1")
- 
+
+
+def test_mark_for_unknown_assessment_is_ignored(state):
+    state["marks"].append(
+        {"student": "S1", "assessment": "GHOST", "score": 15}
+    )
+
+    result = gradebook.pct(state, "S1")
+
     assert result == "0"

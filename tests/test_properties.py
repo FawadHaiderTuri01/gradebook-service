@@ -1,4 +1,3 @@
-from unittest.mock import patch
 
 from hypothesis import given
 from hypothesis import strategies as st
@@ -30,5 +29,4 @@ def test_pct_does_not_exceed_weight(scores: list[int]) -> None:
             save=lambda: None,
         )
 
-    with patch.object(gradebook, "STATE", state):
-        assert float(gradebook.pct("S1")) <= 10.0
+    assert float(gradebook.pct(state, "S1")) <= 10.0
