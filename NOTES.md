@@ -356,3 +356,14 @@ This confirms that `pct()` uses the supplied state and does not depend on global
 ### Behaviour to Address Separately
 
 The current percentage calculation ignores marks linked to unknown assessments. This behaviour could be reviewed separately with dedicated validation and tests.
+
+## Lab 9 – Task 2: Single Responsibility Principle
+
+The export_report function originally performed four jobs:
+
+1. Selecting the export format.
+2. Converting rows into CSV text.
+3. Converting rows into JSON text.
+4. Writing the generated text into a file.
+
+To follow the Single Responsibility Principle, CSV formatting was moved into to_csv(rows), and JSON formatting was moved into to_json(rows). The export_report function now handles format selection and file writing.
