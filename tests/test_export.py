@@ -37,3 +37,29 @@ def test_text_export(tmp_path: Path) -> None:
         "S1 Ayesha 84.0\n"
         "S2 Bilal 40.0\n"
     )
+
+def test_csv_export_uses_writer() -> None:
+    calls = []
+
+    def fake_writer(path: str, text: str) -> None:
+        calls.append((path, text))
+
+    export_report(ROWS, "csv", "report.csv", fake_writer)
+
+    assert calls == [
+        ("report.csv", "id,name,percentage\nS1,Ayesha,84.0\nS2,Bilal,40.0\n")
+    ]
+
+
+def test_unknown_format_does_not_write() -> None:
+    calls = []
+
+    def fake_writer(path: str, text: str) -> None:
+        calls.append((path, text))
+
+    try:
+        export_report(ROWS, "xml", "report.xml", fake_writer)
+    except ValueError:
+        pass
+
+    assert calls == []
