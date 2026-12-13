@@ -2,6 +2,7 @@
 import json
 from typing import Any
 
+
 def to_csv(rows: list[dict[str, Any]]) -> str:
     lines = ["id,name,percentage"]
     for row in rows:
@@ -12,13 +13,24 @@ def to_csv(rows: list[dict[str, Any]]) -> str:
 def to_json(rows: list[dict[str, Any]]) -> str:
     return json.dumps(rows, indent=2) + "\n"
 
-def export_report(rows: list[dict[str, Any]], fmt: str, path: str) -> None:
-    if fmt == "csv":
-        text = to_csv(rows)
-    elif fmt == "json":
-        text = to_json(rows)
-    else:
+
+FORMATTERS = {
+    "csv": to_csv,
+    "json": to_json,
+}
+
+
+def render(rows: list[dict[str, Any]], fmt: str) -> str:
+    formatter = FORMATTERS.get(fmt)
+
+    if formatter is None:
         raise ValueError(f"unknown format: {fmt}")
+
+    return formatter(rows)
+
+
+def export_report(rows: list[dict[str, Any]], fmt: str, path: str) -> None:
+    text = render(rows, fmt)
 
     with open(path, "w", encoding="utf8") as f:
         f.write(text)
