@@ -367,3 +367,16 @@ The export_report function originally performed four jobs:
 4. Writing the generated text into a file.
 
 To follow the Single Responsibility Principle, CSV formatting was moved into to_csv(rows), and JSON formatting was moved into to_json(rows). The export_report function now handles format selection and file writing.
+
+## Lab 9 – Task 6: SOLID Principles Review
+
+### SOLID Principles Used
+
+1. Task 2 – Single Responsibility Principle (SRP): Separate CSV and JSON formatting into their own functions.
+2. Task 3 – Open/Closed Principle (OCP): Add new formats through the FORMATTERS dictionary without changing existing formatting functions.
+3. Task 4 – Open/Closed Principle (OCP): Add text export by creating a new formatter and registering it.
+4. Task 5 – Dependency Inversion Principle (DIP): Pass the file-writing function as a dependency instead of directly depending on file writing inside export_report.
+
+### Why We Did Not Create an Abstract Formatter Class
+
+An abstract Formatter class was unnecessary because each format can be handled by a simple function. Python supports duck typing, so all formatter functions can follow the same interface without inheritance. This keeps the solution simple and avoids unnecessary classes.
